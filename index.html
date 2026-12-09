@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vibezzy — Arkadaşlık Mini Oyunları & Sosyal Pano</title>
+  <meta name="description" content="Arkadaşlarınla buz dolabını süsle, kişilik iksirini karıştır, red flag testini çöz ve Instagram Story için eğlenceli kartlar oluştur!" />
+  <meta name="theme-color" content="#A78BFA" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Vibezzy — Arkadaşlık Mini Oyunları" />
+  <meta property="og:description" content="Giriş yapmadan 1 saniyede linkini oluştur, arkadaşlarınla oyna ve Story'de paylaş!" />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon (Inline SVG Data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238B5CF6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E✨%3C/text%3E%3C/svg%3E" />
+
+  <!-- Friendly Rounded Fonts with Turkish Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- html2canvas for 9:16 Instagram Story Card PNG Export -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+</head>
+<body>
+  <!-- Decorative desktop background blobs -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Mobile-First App Shell (390x844 centered frame on desktop, full screen on mobile) -->
+  <div class="app-shell">
+    <header class="app-header">
+      <a href="#/" class="brand-logo" id="brandHomeLink" aria-label="Vibezzy Ana Sayfa">
+        <span class="brand-badge">✨</span>
+        <span class="brand-name">Vibezzy</span>
+      </a>
+      <div class="header-actions" style="display:flex; gap:6px; align-items:center;">
+        <button type="button" class="pill-btn pill-btn--soft" id="langToggleBtn" title="Dil / Language">
+          🌐 TR
+        </button>
+        <button type="button" class="pill-btn pill-btn--soft" id="myRoomsBtn" title="Oluşturduğum Odalar">
+          <span>🎒</span>
+          <span class="hide-xs" id="myRoomsLabel">Odalarım</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View -->
+    <main id="appMain" class="app-main" role="main">
+      <div class="loading-state">
+        <div class="bounce-loader">✨</div>
+        <p>Yükleniyor...</p>
+      </div>
+    </main>
+
+    <!-- Policy-Compliant Footer for Google AdSense -->
+    <footer class="app-footer">
+      <div class="footer-brand">
+        <strong>Vibezzy</strong> • Arkadaşlık &amp; Eğlence Platformu
+      </div>
+      <nav class="footer-links" aria-label="Yasal ve Bilgi Bağlantıları">
+        <button type="button" class="footer-link" data-legal="privacy">Gizlilik Politikası</button>
+        <span>•</span>
+        <button type="button" class="footer-link" data-legal="terms">Kullanım Koşulları</button>
+        <span>•</span>
+        <button type="button" class="footer-link" data-legal="cookies">Çerez Politikası</button>
+        <span>•</span>
+        <button type="button" class="footer-link" data-legal="about">Hakkımızda / İletişim</button>
+      </nav>
+      <p class="footer-copy">© 2026 Vibezzy. Tüm hakları saklıdır.</p>
+    </footer>
+  </div>
+
+  <!-- Global Modal Container -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Kapat">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Hidden 9:16 Story Render Stage (offscreen for html2canvas) -->
+  <div id="storyStage" class="story-stage" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Main App Module -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
